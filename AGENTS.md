@@ -228,6 +228,11 @@ That job is why the pin value is **not** restated in prose anywhere — the
 check reads `CMakeLists.txt`, so `CMakeLists.txt` is the single source of
 truth.
 
+PRs merge by squash or rebase; merge commits are disabled. No check is
+required on `main`, so GitHub auto-merge would merge at once: read the PR's
+CI run, then merge by hand. Documentation-only pushes to `main` start no CI
+run (`paths-ignore`).
+
 ## Reading map — load on demand, not preemptively
 - Full architecture detail (build model, `_common.h` zero-copy
   exceptions, `__init__.py` design, type-stub policy) →
