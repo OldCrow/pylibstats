@@ -45,3 +45,19 @@ consistency (clean `ValueError`s instead of raw C++ exception text).
 `__init__.pyi` and `_core.pyi` are hand-written — no stub-generator
 invocation exists in `CMakeLists.txt`, `pyproject.toml`, or CI. Update them
 manually whenever `_core.cpp` bindings change.
+
+`_core.pyi` must declare every `def_prop_rw` parameter property:
+`__init__.py` reads the nanobind descriptors off the `_core` classes to
+build its validated wrappers, so an undeclared property is a pyright error
+at each use site. `__init__.py` carries a file-level
+`# pyright: reportIncompatibleMethodOverride=false` because pyright rejects
+`name = _validated_prop(...)` as an override of a property regardless of
+type; consumers type-check against `__init__.pyi`, not the source.
+
+## Rules for API changes
+
+When changing `_core.cpp` bindings:
+
+1. Keep `__init__.py` and the `.pyi` stubs consistent with `_core.cpp`.
+2. Add or update tests for any behavior or API change.
+3. Keep `README.md` aligned.
