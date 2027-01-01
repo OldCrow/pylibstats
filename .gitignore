@@ -1,5 +1,5 @@
 # Build artifacts
-build/
+build*/
 _skbuild/
 dist/
 *.egg-info/
@@ -12,6 +12,7 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
 
 # CMake
 CMakeCache.txt
@@ -19,6 +20,8 @@ CMakeFiles/
 cmake_install.cmake
 Makefile
 CMakeUserPresets.json
+compile_commands.json
+.cache/
 
 # IDE
 .vscode/

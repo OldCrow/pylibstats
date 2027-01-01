@@ -89,10 +89,11 @@ Wheel builds follow the fleet wheel contract
 the standard is the single copy, so do not restate it here. Workflows are in
 `.github/workflows/` (`ci.yml`, `wheels.yml`, `lint-workflows.yml`).
 
-`main` requires verified signatures. PRs merge by squash only; merge
-commits, rebase-merge and auto-merge are disabled. No check is required on
-`main`: read the PR's CI run, then merge by hand. Documentation-only pushes to `main` start no CI
-run (`paths-ignore`).
+`main` requires verified signatures. No check is required on
+`main`: read the PR's CI run, then merge by hand with a merge commit
+(`gh pr merge --merge`), which keeps the signed commits; a squash replaces
+them. Rebase-merge and auto-merge are disabled. Documentation-only pushes to
+`main` start no CI run (`paths-ignore`).
 
 ## Reading map — load on demand, not preemptively
 - Full architecture detail (build model, `_common.h` zero-copy
